@@ -42,3 +42,22 @@ function startListening(){let SR=window.SpeechRecognition||window.webkitSpeechRe
 </script>
 </body>
 </html>
+<!-- VOICE BUTTON -->
+<div style="margin-top:20px;">
+<button onclick="startVoice()" style="background:#9333EA;color:white;font-size:20px;padding:15px 25px;border:none;border-radius:30px;">🎤 Mataladandi - Voice tho Cheppandi</button>
+<p id="voiceText" style="font-size:18px;color:#333;">Meeru em chepparu ikkada kanipisthundhi</p>
+</div>
+
+<script>
+function startVoice(){
+  var rec = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  rec.lang = 'te-IN';
+  rec.start();
+  document.getElementById('voiceText').innerText = "Vintunnanu... Cheppandi...";
+  rec.onresult = function(e){
+    var text = e.results[0][0].transcript;
+    document.getElementById('voiceText').innerText = "Meeru cheppindhi: " + text;
+    alert("Hospital Mitra vinnadhi: " + text + ". Mee kosam doctor ni chusthunnam!");
+  }
+}
+</script>
