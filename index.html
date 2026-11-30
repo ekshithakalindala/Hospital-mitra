@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Mitra</title>
+<style>
+body{font-family:Arial;background:#fff3e0;margin:0;padding:15px;text-align:center}
+.card{background:white;max-width:700px;margin:auto;padding:20px;border-radius:20px}
+h1{color:#e65100} .big{font-size:20px;padding:15px;margin:8px;border:none;border-radius:12px;width:90%;background:#e65100;color:white;cursor:pointer}
+.box{background:#fff8e1;padding:15px;border-radius:12px;margin-top:12px;text-align:left;font-size:18px}
+input{width:88%;padding:13px;font-size:18px;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🏥 Hospital Mitra</h1>
+<p>Your Voice Companion - Never Get Lost</p>
+<button class="big" onclick="startListening()">🎤 Start Talking</button>
+<button class="big" style="background:#0277bd" onclick="whereAmI()">📍 Where Am I?</button>
+<div class="box"><b>Mitra Says:</b><br><span id="mitra">Namaste! Welcome. What help do you need?</span></div>
+<div class="box"><b>You Said:</b><br><span id="you">...</span></div>
+<p><b>Tap Chey:</b></p>
+<button onclick="goDept('eye')">👁️ Eye</button>
+<button onclick="goDept('general')">🩺 General</button>
+<button onclick="goDept('registration')">📝 Registration</button>
+<button onclick="goDept('lab')">🧪 Lab</button>
+<button onclick="goDept('pharmacy')">💊 Pharmacy</button>
+<button onclick="goDept('reports')">📄 Reports</button>
+<div class="box">📝 Registration - Ground Floor<br>👁️ Eye - 1st Floor, Room 102<br>🩺 General - 1st Floor, Room 101<br>🧪 Lab - Ground Floor Left<br>💊 Pharmacy - Near Exit<br>📄 Reports - 2nd Floor</div>
+<br><input id="txt" placeholder="Type: eye department" onkeydown="if(event.key==='Enter') sendText()">
+<br><br><button class="big" onclick="sendText()">Send</button>
+</div>
+<script>
+let lang='en', code='en-US', step='registration';
+function speak(t){document.getElementById('mitra').innerText=t;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=code;speechSynthesis.speak(u);}
+function goDept(d){step=d;let m={eye:"Eye department is on 1st Floor, Room 102. Go straight, take lift.",general:"General is on 1st Floor, Room 101.",registration:"Registration is Ground Floor, Counter 1. Carry Aadhaar.",lab:"Lab is Ground Floor, Left Side.",pharmacy:"Pharmacy is Ground Floor, near Exit.",reports:"Reports are 2nd Floor, Counter 3."};speak(m[d]);}
+function process(txt){txt=txt.toLowerCase();document.getElementById('you').innerText=txt;if(txt.includes('eye'))goDept('eye');else if(txt.includes('general'))goDept('general');else if(txt.includes('registration'))goDept('registration');else if(txt.includes('lab'))goDept('lab');else if(txt.includes('pharmacy')||txt.includes('medicine'))goDept('pharmacy');else if(txt.includes('report'))goDept('reports');else speak("Sorry, say Eye, Registration, Lab, Pharmacy or Reports");}
+function sendText(){let v=document.getElementById('txt').value;if(!v)return;process(v);document.getElementById('txt').value='';}
+function whereAmI(){speak("You are at "+step);}
+function startListening(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Use Chrome');return;}let r=new SR();r.lang=code;r.onresult=(e)=>process(e.results[0][0].transcript);r.start();}
+</script>
+</body>
+</html>
